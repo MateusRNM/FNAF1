@@ -67,12 +67,6 @@ func _ready():
 	GameVars.gameIsRunning = true
 
 func phoneGuy():
-	var rng = RNG.randi_range(1, 100)
-	if(rng >= 1 && rng <= 15):
-		callPlaying = $Sounds/callmeme
-		callPlaying.play()
-		return
-		
 	if(GameVars.night == 1):
 		callPlaying = $Sounds/calln1
 		callPlaying.play()
@@ -91,7 +85,6 @@ func phoneGuy():
 	else:
 		callPlaying = $Sounds/calln5
 		$HUD/muteBtnSprite.visible = false
-		
 
 func _process(delta):
 	if(Input.is_action_pressed("C") && Input.is_action_pressed("D") && Input.is_action_pressed("2")):
@@ -361,6 +354,8 @@ func jingleInit():
 	$buttonsRight.visible = false
 	$doorLeft.visible = false
 	$doorRight.visible = false
+	if cameraIsOpen:
+		_on_camera_btn_mouse_entered()
 	$Sounds/powerDown.play()
 	
 	if(!isDoorLeftOpen):
@@ -372,9 +367,6 @@ func jingleInit():
 		doorRight.play()
 	
 func jingle(delta):
-	if(cameraInstance != null):
-		cameraInstance.queue_free()
-		
 	if(lightSound.get_playback_position() >= 0.5):
 		lightSound.stop()
 		room.modulate.r = 0.03

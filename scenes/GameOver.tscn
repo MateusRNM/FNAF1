@@ -1,6 +1,6 @@
-[gd_scene load_steps=18 format=3 uid="uid://cj2phaomqvlrn"]
+[gd_scene format=3 uid="uid://cj2phaomqvlrn"]
 
-[ext_resource type="Script" path="res://scripts/GameOver.gd" id="1_g6aud"]
+[ext_resource type="Script" uid="uid://cggs5gv2f2cli" path="res://scripts/GameOver.gd" id="1_g6aud"]
 [ext_resource type="Texture2D" uid="uid://06625pb2hnou" path="res://assets/sprites/PC Computer - Five Nights at Freddys - Main Menu Intro & Endings.png" id="1_k1i6s"]
 [ext_resource type="FontFile" uid="uid://4c8yafmumuau" path="res://assets/fonts/CONSOLA.TTF" id="2_wfw8b"]
 [ext_resource type="Texture2D" uid="uid://cj6vuws0eufit" path="res://assets/sprites/PC Computer - Five Nights at Freddys - Static.png" id="4_fgkc0"]
@@ -16,7 +16,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c56yd")
 }],
-"loop": true,
+"loop": 1,
 "name": &"BG",
 "speed": 5.0
 }]
@@ -84,12 +84,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tnnt7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 15.0
 }]
 
-[node name="GameOver" type="Control"]
+[node name="GameOver" type="Control" unique_id=1004722153]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -99,14 +99,14 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_g6aud")
 
-[node name="BG" type="AnimatedSprite2D" parent="."]
+[node name="BG" type="AnimatedSprite2D" parent="." unique_id=1964637682]
 position = Vector2(575, 321)
 scale = Vector2(0.90625, 0.914127)
 sprite_frames = SubResource("SpriteFrames_qtwy5")
 animation = &"BG"
 autoplay = "BG"
 
-[node name="GameOverLabel" type="Label" parent="."]
+[node name="GameOverLabel" type="Label" parent="." unique_id=1884602381]
 layout_mode = 0
 offset_left = 900.0
 offset_top = 585.0
@@ -115,13 +115,13 @@ offset_bottom = 631.0
 text = "Game Over"
 label_settings = SubResource("LabelSettings_a15ht")
 
-[node name="static" type="AnimatedSprite2D" parent="."]
+[node name="static" type="AnimatedSprite2D" parent="." unique_id=1343278789]
 position = Vector2(580, 319)
 scale = Vector2(0.975, 1.03601)
 sprite_frames = SubResource("SpriteFrames_tcjox")
 autoplay = "default"
 
-[node name="staticSound" type="AudioStreamPlayer" parent="."]
+[node name="staticSound" type="AudioStreamPlayer" parent="." unique_id=1059590628]
 stream = ExtResource("5_qc87h")
 autoplay = true
 

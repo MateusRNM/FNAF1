@@ -17,7 +17,7 @@ func loadData():
 		cnUnlocked = data["cnUnlocked"]
 		stars = data["stars"]
 		night6Unlocked = data["night6Unlocked"]
-	save.close()
+		save.close()
 
 func saveData():
 	var save = FileAccess.open("user://save.data", FileAccess.WRITE)
@@ -29,4 +29,4 @@ func saveData():
 	}
 	if save:
 		save.store_var(data)
-	save.close()
+		save.close()
